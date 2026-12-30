@@ -1,0 +1,28 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: kan1
+      POSTGRES_USER: kan1_user
+      POSTGRES_PASSWORD: kan1_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  python:
+    build: ../server
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+
+  react:
+    build: ../frontend
+    ports:
+      - "5174:5173"
+    depends_on:
+      - python
+
+volumes:
+  postgres_data:
